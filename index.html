@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7d9e3">
+  <title>Animaletto</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icona-192.png">
+  <link rel="apple-touch-icon" href="icona-192.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="cielo" aria-hidden="true">
+    <span class="nuvola n1"></span><span class="nuvola n2"></span><span class="nuvola n3"></span>
+    <span class="bolla b1"></span><span class="bolla b2"></span><span class="bolla b3"></span><span class="bolla b4"></span>
+    <div class="stelle"></div>
+  </div>
+
+  <main id="app">
+    <!-- Prima apertura: scelta dell'animaletto -->
+    <section id="v-benvenuto" class="vista">
+      <h1 class="titolo">Un uovo per te</h1>
+      <p class="sottotitolo">Dentro c'è un amico che cresce con le tue abitudini. Chi vuoi che nasca?</p>
+      <div class="uovo-grande" id="uovo-benvenuto"></div>
+      <div class="scelte" id="scelte-specie"></div>
+      <label class="campo">
+        <span>Come lo chiami?</span>
+        <input id="nome-pet" maxlength="16" placeholder="Un nome tenero" autocomplete="off">
+      </label>
+      <button class="bottone grande" id="btn-inizia" disabled>Inizia</button>
+    </section>
+
+    <!-- Oggi -->
+    <section id="v-oggi" class="vista">
+      <header class="testata">
+        <div>
+          <h1 class="nome-pet" id="o-nome"></h1>
+          <p class="piccolo" id="o-stadio"></p>
+        </div>
+        <div class="serie" id="o-serie" title="Giorni di fila"></div>
+      </header>
+      <div class="palco" id="palco">
+        <div class="pet-box" id="pet-box"></div>
+        <div class="effetti" id="effetti"></div>
+        <div class="annuncio" id="annuncio"></div>
+      </div>
+      <p class="fumetto" id="fumetto"></p>
+      <div class="barre">
+        <div class="barra-info"><span>Umore</span><div class="barra"><i id="b-umore"></i></div></div>
+        <div class="barra-info"><span id="b-crescita-nome">Crescita</span><div class="barra"><i id="b-crescita"></i></div></div>
+      </div>
+      <ul class="lista-oggi" id="lista-oggi"></ul>
+    </section>
+
+    <!-- Abitudini -->
+    <section id="v-abitudini" class="vista">
+      <h1 class="titolo">Le tue abitudini</h1>
+      <p class="sottotitolo">Da 1 a 5 piccole cose da fare ogni giorno.</p>
+      <ul class="lista-ab" id="lista-ab"></ul>
+      <form class="scheda modulo" id="form-ab">
+        <h2 id="form-titolo">Nuova abitudine</h2>
+        <input id="ab-nome" maxlength="28" placeholder="Es. Bere 8 bicchieri d'acqua" autocomplete="off">
+        <div class="icone" id="ab-icone"></div>
+        <div class="riga">
+          <button class="bottone" type="submit" id="ab-salva">Aggiungi</button>
+          <button class="bottone leggero" type="button" id="ab-annulla" hidden>Annulla</button>
+        </div>
+      </form>
+      <p class="avviso" id="ab-pieno" hidden>Hai già 5 abitudini: il massimo. Togline una per aggiungerne un'altra.</p>
+      <div class="scheda">
+        <h2>Il tuo animaletto</h2>
+        <label class="campo"><span>Nome</span><input id="rinomina" maxlength="16" autocomplete="off"></label>
+        <button class="bottone pericolo" id="btn-ricomincia" type="button">Ricomincia da capo</button>
+      </div>
+    </section>
+
+    <!-- Collezione -->
+    <section id="v-collezione" class="vista">
+      <h1 class="titolo">Collezione</h1>
+      <p class="sottotitolo" id="c-punti"></p>
+      <h2 class="sezione">Crescita</h2>
+      <div class="stadi" id="c-stadi"></div>
+      <h2 class="sezione">Accessori</h2>
+      <div class="accessori" id="c-accessori"></div>
+    </section>
+
+    <!-- Storico -->
+    <section id="v-storico" class="vista">
+      <h1 class="titolo">Il tuo mese</h1>
+      <div class="mese-nav">
+        <button class="tondo" id="mese-prima" aria-label="Mese precedente">‹</button>
+        <h2 id="mese-nome"></h2>
+        <button class="tondo" id="mese-dopo" aria-label="Mese successivo">›</button>
+      </div>
+      <div class="calendario" id="calendario"></div>
+      <div class="statistiche" id="statistiche"></div>
+    </section>
+  </main>
+
+  <nav class="menu" id="menu">
+    <button data-vista="oggi"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Oggi</span></button>
+    <button data-vista="abitudini"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>Abitudini</span></button>
+    <button data-vista="collezione"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Collezione</span></button>
+    <button data-vista="storico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Mese</span></button>
+  </nav>
+
+  <script src="dati.js?v=1"></script>
+  <script src="pet.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
